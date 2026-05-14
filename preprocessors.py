@@ -33,15 +33,10 @@ class Preprocessor:
         return ''.join(accents.get(c, c) for c in text)
 
     def replace_synonyms(self, text):
-        text_list = text.split(', ')
         replacements = {"sst": "seguridad y salud en el trabajo", "hse":"seguridad y salud en el trabajo", "machine learning":"ciencia de datos", "deep learning":"ciencia de datos", "analisis de datos":"ciencia de datos"}
-        result = []
-        for subsentence in text_list:
-            if subsentence in replacements:
-                result.append(replacements[subsentence])
-            else:
-                result.append(subsentence)
-        return ', '.join(result)
+        for k, v in replacements.items():
+            text = re.sub(rf'\b{k}\b', v, text)
+        return text
     
     def share_major(self, parsed_resume, parsed_project):
         return int(any(major in parsed_project['majors'] for major in parsed_resume['majors']))
@@ -88,8 +83,7 @@ class Preprocessor:
         vector2 = np.array(tfidf_vectors[1])
 
         similarities = cosine_similarity(vector1.reshape(1, -1), vector2.reshape(1, -1))[0]
-        top_similarities = np.sort(similarities)[-5:]
-        return np.mean(top_similarities)
+        return float(similarities[0])
     
     def calculate_keywords_similarity(self, parsed_resume, parsed_project):
         sentence1 = self.replace_synonyms(self.normalize_text(', '.join(parsed_project['keywords'])))

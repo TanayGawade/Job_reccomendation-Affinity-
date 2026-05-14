@@ -6,6 +6,7 @@ from bson import ObjectId
 from parsers.logger import AppLogger
 import yaml
 from dotenv import load_dotenv
+from config import get_config
 
 load_dotenv()
 
@@ -13,48 +14,43 @@ logger = AppLogger('MongoDB Handler').get_logger()
 
 
 class MongoDBConnection:
+    _put_client = None
+    _read_client = None
+
     def __init__(self):
         self.put_uri = os.environ.get("PUT_MONGO_URI")
         self.read_uri = os.environ.get("READ_MONGO_URI")
-        self.connection = None
-        self.old_connection = None
+
+    @classmethod
+    def get_put_client(cls, uri):
+        if cls._put_client is None:
+            cls._put_client = MongoClient(uri)
+        return cls._put_client
+
+    @classmethod
+    def get_read_client(cls, uri):
+        if cls._read_client is None:
+            cls._read_client = MongoClient(uri)
+        return cls._read_client
 
     def __enter__(self):
-        self.connection = MongoClient(self.put_uri)
-        self.old_connection = MongoClient(self.read_uri)
-        logger.debug("Connected to MongoDB")
+        self.connection = self.get_put_client(self.put_uri)
+        self.old_connection = self.get_read_client(self.read_uri)
         return self
 
     def __exit__(self, exc_type, exc_value, traceback):
-        try:
-            if self.connection:
-                self.connection.close()
-                logger.debug("Put MongoDB connection closed.")
-            if self.old_connection:
-                self.old_connection.close()
-                logger.debug("Read MongoDB connection closed.")
-        except Exception as e:
-            logger.error(f"Error closing MongoDB connection: {e}")
+        # Connections are reused, so we do not close them here.
+        pass
 
 class MongoDBHandler:
     def __init__(self):
-        config = self.load_config("./config.yaml")
+        config = get_config()
         self.app_database_name = config.get("mongo_databases", {}).get("app")
         self.projects_collection_name = config.get("mongo_collections", {}).get("projects")
         self.resumes_collection_name = config.get("mongo_collections", {}).get("resumes")
         self.ml_database_name = config.get("mongo_databases", {}).get("ai")
         self.parsed_projects_collection_name = config.get("mongo_collections", {}).get("parsed_projects")
         self.parsed_resumes_collection_name = config.get("mongo_collections", {}).get("parsed_resumes")
-
-    def load_config(self, file_path):
-        with open(file_path, 'r', encoding='utf-8') as file:
-            config = yaml.safe_load(file)
-        client = os.getenv("CLIENT")
-        client_config = config['clients'].get(client, None)
-        if client_config:
-            return client_config
-        else:
-            raise ValueError(f"Cliente '{client}' no encontrado en el archivo de configuración.")
 
     def get_project(self, project_id):
         query = {
@@ -134,32 +130,37 @@ class MongoDBHandler:
         with MongoDBConnection() as mongo:
             result = mongo.connection[self.ml_database_name][collection_name].find(query)
             return list(result)
-        return []
 
     def parse_experience(self, cv):
+        from dateutil import parser as date_parser
+        from datetime import datetime
         if not isinstance(cv, dict) or 'experiencia' not in cv:
-            return ''
+            return 0
         
-        job_titles = []
+        total_months = 0
         if cv.get('experiencia') is not None:
             for exp in cv.get('experiencia', []):
-                positions = exp.get('cargos', [])
+                start_date_str = exp.get('fecha_inicio')
+                end_date_str = exp.get('fecha_finalizacion')
                 
-                if isinstance(positions, list) and positions:
-                    for position in positions:
-                        job_title = position.get('nombrecargo', 'Sin título de cargo')
-                        job_titles.append(job_title)
-                
-                start_date = exp.get('fecha_inicio')
-                end_date = exp.get('fecha_finalizacion')
-                if start_date and end_date:
-                    job_titles.append(f"From {start_date} to {end_date}")
-                elif start_date:
-                    job_titles.append(f"From {start_date}")
-                elif end_date:
-                    job_titles.append(f"Until {end_date}")
+                if start_date_str:
+                    try:
+                        start_date = date_parser.parse(start_date_str, fuzzy=True)
+                        if end_date_str:
+                            try:
+                                end_date = date_parser.parse(end_date_str, fuzzy=True)
+                            except Exception:
+                                end_date = datetime.now()
+                        else:
+                            end_date = datetime.now()
+                        
+                        months = (end_date.year - start_date.year) * 12 + (end_date.month - start_date.month)
+                        if months > 0:
+                            total_months += months
+                    except Exception:
+                        pass
         
-        return ', '.join(job_titles) if job_titles else 'No experience available'
+        return total_months
     
     def find_parsed_resume(self, id_resume: str) -> bool:
         query = {"id": ObjectId(id_resume)}

@@ -16,9 +16,5 @@ pandas
 python-dateutil
 scikit-learn
 nltk
-<<<<<<< HEAD
 great_expectations
 networkx
-=======
-great_expectations
->>>>>>> f96a982747e9daff13f06930865aa556e99118d7

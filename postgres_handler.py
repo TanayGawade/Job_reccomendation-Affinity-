@@ -4,6 +4,7 @@ import os
 from parsers.logger import AppLogger
 import yaml
 from dotenv import load_dotenv
+from config import get_config
 
 load_dotenv()
 
@@ -18,21 +19,11 @@ class PostgresHandler:
         self.conn = None
         self.cur = None
 
-        config = self.load_config("./config.yaml")
+        config = get_config()
 
         self.compatibility_table = config.get("postgres_tables", {}).get("compatibilities")
         self.project_filters_table = config.get("postgres_tables", {}).get("project_filters")
         self.feedback_table = config.get("postgres_tables", {}).get("feedback")
-
-    def load_config(self, file_path):
-        with open(file_path, 'r', encoding='utf-8') as file:
-            config = yaml.safe_load(file)
-        client = os.getenv("CLIENT")
-        client_config = config['clients'].get(client, None)
-        if client_config:
-            return client_config
-        else:
-            raise ValueError(f"Cliente '{client}' no encontrado en el archivo de configuración.")
 
     def __enter__(self):
         self.conn = psycopg2.connect(
@@ -148,10 +139,10 @@ class PostgresHandler:
 
     def delete_project(self, project_id):
         try:
-            query = f"DELETE FROM public.{self.project_filters_table} WHERE project_id = '%s'"
+            query = f"DELETE FROM public.{self.project_filters_table} WHERE project_id = %s"
             self.cur.execute(query, (project_id,))
 
-            query2 = f"DELETE FROM public.{self.compatibility_table} WHERE project_id = '%s'"
+            query2 = f"DELETE FROM public.{self.compatibility_table} WHERE project_id = %s"
             self.cur.execute(query2, (project_id,))
 
             self.conn.commit()
@@ -168,7 +159,7 @@ class PostgresHandler:
 
     def delete_resume(self, resume_id):
         try:
-            query = f"DELETE FROM public.{self.compatibility_table} WHERE resume_id = '%s'"
+            query = f"DELETE FROM public.{self.compatibility_table} WHERE resume_id = %s"
             self.cur.execute(query, (resume_id,))
 
             self.conn.commit()

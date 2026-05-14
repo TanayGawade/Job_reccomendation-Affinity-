@@ -7,6 +7,7 @@ from parsers.resume_parser import ResumeParser
 from parsers.logger import AppLogger
 from bson import ObjectId
 from dotenv import load_dotenv
+import os
 
 load_dotenv()
 
@@ -16,7 +17,8 @@ class AppHelper:
         self.project_parser = ProjectParser()
         self.resume_parser = ResumeParser()
         self.pipeline = Pipeline()
-        self.model = pkl.load(open('./objects/model.pkl', 'rb'))
+        model_path = os.path.join(os.path.dirname(__file__), 'objects', 'model.pkl')
+        self.model = pkl.load(open(model_path, 'rb'))
         self.logger = AppLogger("App").get_logger()
 
     
@@ -223,7 +225,7 @@ class AppHelper:
         id_resume = request.id_resume
         id_project = request.id_project
         
-        parsed_resume = self.mongo_handler.get_parsed_project(id_resume)
+        parsed_resume = self.mongo_handler.get_parsed_resume(id_resume)
         parsed_project = self.mongo_handler.get_parsed_project(id_project)
 
         if not parsed_resume or not parsed_project:
