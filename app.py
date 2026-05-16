@@ -31,7 +31,10 @@ logger = AppLogger("App").get_logger()
 config = get_config()
 QUEUE_URL = config.get("sqs_url")
 
-API_KEY = os.environ.get("API_KEY", "default-dev-key")
+API_KEY = os.environ.get("API_KEY")
+if not API_KEY:
+    raise RuntimeError("CRITICAL ERROR: API_KEY environment variable is not set. You must configure this to secure your endpoints.")
+
 api_key_header = APIKeyHeader(name="X-API-Key")
 
 def get_api_key(api_key_header: str = Security(api_key_header)):
@@ -78,9 +81,16 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(docs_url="/api/docs", lifespan=lifespan)
 
+def parse_frontend_origins():
+    raw_origins = os.environ.get("FRONTEND_ORIGINS", "http://localhost:3000")
+    origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+    return origins or ["http://localhost:3000"]
+
+FRONTEND_ORIGINS = parse_frontend_origins()
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=['*'],
+    allow_origins=FRONTEND_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
