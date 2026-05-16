@@ -81,7 +81,12 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(docs_url="/api/docs", lifespan=lifespan)
 
-FRONTEND_ORIGINS = os.environ.get("FRONTEND_ORIGINS", "http://localhost:3000").split(",")
+def parse_frontend_origins():
+    raw_origins = os.environ.get("FRONTEND_ORIGINS", "http://localhost:3000")
+    origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+    return origins or ["http://localhost:3000"]
+
+FRONTEND_ORIGINS = parse_frontend_origins()
 
 app.add_middleware(
     CORSMiddleware,
