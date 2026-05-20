@@ -245,3 +245,7 @@ class AppHelper:
             result = handler.fetch_feedback_data()
 
         return result
+
+    def get_affinity_scores(self, entity_id, entity_type):
+        with PostgresHandler() as handler:
+            return handler.get_affinity_scores(entity_id=entity_id, entity_type=entity_type)

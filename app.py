@@ -206,6 +206,17 @@ async def dashboard():
     with open("./templates/dashboard.html", "r") as file:
         return HTMLResponse(content=file.read())
 
+@app.get("/api/affinity/{entity_type}/{entity_id}", dependencies=[Depends(get_api_key)])
+def get_affinity_scores(entity_type: str, entity_id: str):
+    if entity_type not in ["resume", "project"]:
+        raise HTTPException(status_code=400, detail="Invalid entity_type. Must be 'resume' or 'project'.")
+    
+    scores = app_helper.get_affinity_scores(entity_id, entity_type)
+    if not scores:
+        return {"message": f"No affinity scores found for {entity_type} {entity_id}", "scores": {}}
+    
+    return {"entity_id": entity_id, "entity_type": entity_type, "scores": scores}
+
 def process_message(message_body: str):
     try:
         message = json.loads(message_body)

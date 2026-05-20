@@ -258,3 +258,29 @@ class PostgresHandler:
         except Exception as e:
             logger.error(f"Error updating project statuses: {e}")
             return False
+
+    def get_affinity_scores(self, entity_id, entity_type):
+        try:
+            if entity_type == "resume":
+                query = f"""
+                SELECT project_id, percentage
+                FROM public.{self.compatibility_table}
+                WHERE resume_id = %s
+                ORDER BY percentage DESC;
+                """
+            elif entity_type == "project":
+                query = f"""
+                SELECT resume_id, percentage
+                FROM public.{self.compatibility_table}
+                WHERE project_id = %s
+                ORDER BY percentage DESC;
+                """
+            else:
+                return {}
+
+            self.cur.execute(query, (entity_id,))
+            rows = self.cur.fetchall()
+            return {row[0]: row[1] for row in rows}
+        except Exception as e:
+            logger.error(f"Error fetching affinity scores for {entity_type} {entity_id}: {e}")
+            return {}
