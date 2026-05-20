@@ -82,7 +82,7 @@ Docker will automatically spin up the web API and background worker scheduler fo
 
 ## 4. API Endpoints
 
-Once the application is running, the interactive Swagger documentation is available at:
+Once the application is running, the interactive documentation is available at:
 `http://localhost:8000/api/docs`
 
 ### Authentication
