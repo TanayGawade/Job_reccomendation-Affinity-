@@ -443,6 +443,12 @@ clients:
         description: Entrenamiento deportivo y educación física.
       - major: ingeniería biomédica
         description: Aplicación de la ingeniería a la medicina y salud.
+      - major: licenciatura en enfermería
+        description: Cuidado integral de pacientes, asistencia clínica y hospitalaria.
+      - major: licenciatura en contaduría pública
+        description: Contabilidad, auditoría, impuestos y análisis financiero.
+      - major: ingeniería mecatrónica
+        description: Integración de mecánica, electrónica y sistemas de control automatizado.
       - major: trabajos operativos
         description: Trabajos que no requieren título profesional.
 
