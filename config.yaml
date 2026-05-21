@@ -360,7 +360,7 @@ clients:
     
     mongo_databases:
       app: coallyMigration
-      ai: MatchingMLModel
+      ai: MatchingMLModel_mig
 
     postgres_tables:
       compatibilities: mig_compatibility_percentages
@@ -371,98 +371,32 @@ clients:
 
   laureate:
     majors:
-      - major: administración de empresas
+      - major: licenciatura en administración de empresas
         description: Gestión de recursos en organizaciones y empresas.
-      - major: arquitectura
+      - major: licenciatura en derecho
+        description: Interpretación y aplicación de leyes, abogados.
+      - major: licenciatura en psicología
+        description: Estudio del comportamiento y procesos mentales.
+      - major: ingeniería en sistemas computacionales
+        description: Desarrollo de software y sistemas informáticos.
+      - major: ingeniería industrial y de sistemas
+        description: Optimización de procesos empresariales.
+      - major: licenciatura en mercadotecnia
+        description: Análisis de mercado, publicidad y ventas.
+      - major: licenciatura en arquitectura
         description: Diseño y planificación de espacios arquitectónicos.
-      - major: diseño
-        description: Creación de soluciones estéticas y funcionales, diseño gráfico, diseño industrial, diseño UI o de interfaces.
-      - major: maestría en arte
-        description: Profundización en disciplinas artísticas.
-      - major: historia del arte
-        description: Estudio de la evolución de las artes visuales.
-      - major: literatura
-        description: Análisis y creación de obras literarias.
-      - major: música
-        description: Formación en interpretación y creación musical.
-      - major: narración digital
-        description: Contar historias en plataformas digitales.
-      - major: biología
-        description: Estudio de organismos vivos y sus interacciones (plantas, animales), biología.
-      - major: física
-        description: Estudio de principios y leyes del universo (física).
-      - major: geociencias
-        description: Estudio de la Tierra y sus procesos (geociencias), estudio de suelos, etc.
-      - major: matemáticas
-        description: Estudio de estructuras, números, patrones, probabilidades, estadística, etc (matemáticas).
-      - major: microbiología
-        description: Investigación de microorganismos (microbiología).
-      - major: química
-        description: Estudio de la composición y propiedades de la materia (química).
-      - major: antropología
-        description: Estudio de la humanidad y su cultura.
-      - major: ciencia política
-        description: Análisis de sistemas y teorías políticas.
-      - major: filosofía
-        description: Exploración de cuestiones fundamentales (filosofía).
-      - major: historia
-        description: Investigación y análisis de eventos pasados.
-      - major: profesional en lenguas y cultura
-        description: Estudio de lenguas y su contexto cultural.
-      - major: psicología
-        description: Estudio del comportamiento y procesos mentales. También incluye temas de recursos humanos o de reclutamiento y selección de personal, terapia y consejería, psicoorientación.
-      - major: derecho
-        description: Interpretación y aplicación de leyes, abogados, etc..
-      - major: economía
-        description: Economista, análisis de microeconomía, macroeconomía, etc.
-      - major: gobierno y asuntos públicos
-        description: Gestión y análisis de políticas públicas, estudios de gobierno.
-      - major: licenciatura en matemáticas
-        description: Preparación para ser un docente (profesor) de matemáticas.
-      - major: licenciatura en química
-        description: Preparación para ser un docente (profesor) de química.
-      - major: licenciatura en español y filología
-        description: Preparación para ser un docente (profesor) de español o filología.
-      - major: licenciatura en biología
-        description: Preparación para ser un docente (profesor) de biología.
-      - major: licenciatura en educación infantil
-        description: Preparación para ser un docente de niños.
-      - major: licenciatura en física
-        description: Preparación para ser un docente (profesor) de física.
-      - major: licenciatura en historia
-        description: Preparación para ser un docente (profesor) de historia.
-      - major: licenciatura en artes
-        description: Preparación para ser un docente (profesor) de artes.
-      - major: licenciatura en filosofía
-        description: Preparación para ser un docente (profesor) de filosofía.
-      - major: ingeniería ambiental
-        description: Protección y gestión del medio ambiente, estudios también de aguas, o del medioambiente.
-      - major: ingeniería biomédica
-        description: Desarrollo de tecnologías para la salud con ingeniería, como prótesis, sangre artificial, etc.
-      - major: ingeniería civil
-        description: Diseño y construcción de infraestructuras, edificios, son residentes de obras, etc.
-      - major: ingeniería electrónica
-        description: Diseño de sistemas electrónicos, control, robótica, automatización.
-      - major: ingeniería eléctrica
-        description: Estudio de sistemas eléctricos y energía eléctrica.
-      - major: ingeniería industrial
-        description: Optimización de procesos empresariales (está relacionado con administrción de empresas).
-      - major: ingeniería mecánica
-        description: Diseño y análisis de sistemas mecánicos.
-      - major: ingeniería química
-        description: Producción de materiales y sustancias (ingenieros químicos, etc).
-      - major: ingeniería de alimentos
-        description: Producción y conservación de alimentos (esta relacionado a ingeniería química).
-      - major: ingeniería de sistemas y computación
-        description: Desarrollo de software y sistemas informáticos (programadores, servidores, desarrollo movil, web, etc.). Ciencias de la computación, bases de datos, etc.
+      - major: licenciatura en diseño gráfico
+        description: Creación de soluciones estéticas y visuales.
+      - major: licenciatura en pedagogía
+        description: Procesos de enseñanza y aprendizaje.
+      - major: licenciatura en nutrición
+        description: Planes de alimentación y salud.
       - major: medicina
-        description: Diagnóstico y tratamiento de enfermedades (médicos, doctores).
-      - major: enfermería
-        description: Cuidado y atención de la salud de pacientes (enfermeros, enfermería, asistentes de laboratorio en clinicas y hospitales).
+        description: Diagnóstico y tratamiento de enfermedades.
       - major: negocios internacionales
-        description: Estudio de comercio y relaciones entre mercados globales.
+        description: Estudio de comercio y relaciones globales.
       - major: trabajos operativos
-        description: Cualquier trabajo que no requiere un título profesional como agentes de call center, operadores de máquina, cajeros.
+        description: Trabajos que no requieren título profesional.
 
     mongo_collections:
       projects: projects
