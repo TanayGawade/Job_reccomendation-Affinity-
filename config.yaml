@@ -387,7 +387,7 @@ clients:
         description: Diseño y planificación de espacios arquitectónicos.
       - major: licenciatura en diseño gráfico
         description: Creación de soluciones estéticas y visuales.
-      - major: licenciatura en pedagogía
+      - major: licenciatura en pedagogía y educación
         description: Procesos de enseñanza y aprendizaje.
       - major: licenciatura en nutrición
         description: Planes de alimentación y salud.
@@ -395,6 +395,54 @@ clients:
         description: Diagnóstico y tratamiento de enfermedades.
       - major: negocios internacionales
         description: Estudio de comercio y relaciones globales.
+      - major: fisioterapia
+        description: Tratamiento y rehabilitación física.
+      - major: ciencias de la comunicación y medios
+        description: Periodismo, comunicación audiovisual y medios corporativos.
+      - major: gastronomía
+        description: Artes culinarias y gestión de alimentos.
+      - major: diseño y animación digital
+        description: Creación de contenido digital animado y multimedia.
+      - major: turismo y hotelería
+        description: Gestión de empresas turísticas y hospitalidad.
+      - major: economía y finanzas
+        description: Análisis económico e inversiones financieras.
+      - major: administración de tecnologías de información
+        description: Informática administrativa y gestión de TI.
+      - major: lenguas extranjeras
+        description: Enseñanza y traducción de idiomas.
+      - major: odontología y cirujano dentista
+        description: Cuidado de la salud bucal.
+      - major: ingeniería civil
+        description: Diseño y construcción de infraestructuras.
+      - major: ingeniería mecánica
+        description: Diseño y análisis de sistemas mecánicos.
+      - major: relaciones internacionales
+        description: Diplomacia y política exterior.
+      - major: químico farmacéutico biólogo
+        description: Desarrollo de medicamentos y análisis clínicos.
+      - major: ingeniería química
+        description: Procesos industriales y químicos.
+      - major: criminología
+        description: Estudio del delito y prevención criminal.
+      - major: diseño industrial
+        description: Creación y desarrollo de productos.
+      - major: ingeniería electrónica y telecomunicaciones
+        description: Redes, comunicaciones y sistemas electrónicos.
+      - major: medicina veterinaria y zootecnia
+        description: Cuidado y salud animal.
+      - major: diseño de modas
+        description: Creación de indumentaria y tendencias de moda.
+      - major: ingeniería en logística
+        description: Cadena de suministro y transporte.
+      - major: diseño de interiores
+        description: Ambientación y diseño de espacios interiores.
+      - major: ciencia de datos
+        description: Análisis de grandes volúmenes de información y machine learning.
+      - major: cultura física y deportes
+        description: Entrenamiento deportivo y educación física.
+      - major: ingeniería biomédica
+        description: Aplicación de la ingeniería a la medicina y salud.
       - major: trabajos operativos
         description: Trabajos que no requieren título profesional.
 
