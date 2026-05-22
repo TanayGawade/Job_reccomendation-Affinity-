@@ -5,7 +5,7 @@ fastapi
 python-dotenv
 PyYAML
 numpy
-scikit-learn
+scikit-learn==1.5.1
 langchain-openai
 langchain
 pandas
