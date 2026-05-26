@@ -13,9 +13,11 @@ logger = AppLogger("Postgres Handler").get_logger()
 class PostgresHandler:
     def __init__(self):
         self.host = os.environ.get("POSTGRES_HOST")
+        self.port = int(os.environ.get("POSTGRES_PORT", "5432"))
         self.database = os.environ.get("POSTGRES_DATABASE_NAME")
         self.user = os.environ.get("POSTGRES_USER")
         self.password = os.environ.get("POSTGRES_PASSWORD")
+        self.sslmode = os.environ.get("POSTGRES_SSLMODE", "require")
         self.conn = None
         self.cur = None
 
@@ -30,7 +32,9 @@ class PostgresHandler:
             dbname=self.database,
             user=self.user,
             password=self.password,
-            host=self.host
+            host=self.host,
+            port=self.port,
+            sslmode=self.sslmode,
         )
         self.cur = self.conn.cursor()
         return self
