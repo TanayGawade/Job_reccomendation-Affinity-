@@ -118,12 +118,12 @@ class MongoDBHandler:
         query = {
             "majors": {
                 "$in": search_list
-            },
-            "status": "En espera"
+            }
         }
 
         if collection == "projects":
             collection_name = self.parsed_projects_collection_name
+            query["status"] = "En espera"
         else:
             collection_name = self.parsed_resumes_collection_name
 
