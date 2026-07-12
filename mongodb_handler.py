@@ -88,8 +88,12 @@ class MongoDBHandler:
                 logger.warning(f"Couldn't find resume with ID {resume_id}")
                 return {}
             
+            soft = found_cv.get("soft_skills") or []
+            soft_names = [s.get("nombre") if isinstance(s, dict) else s for s in soft]
             return {
-                "main_skills": found_cv.get("aptitudes_principales"),
+                "main_skills": (found_cv.get("aptitudes_principales") or [])
+                + (found_cv.get("hard_skills") or [])
+                + [s for s in soft_names if s],
                 "resume_abstract": found_cv.get("extracto"),
                 "education": [edu.get("Titulo_Certificacion", "") for edu in found_cv.get("educacion", [])],
                 "experience": self.parse_experience(found_cv),
@@ -115,11 +119,10 @@ class MongoDBHandler:
                 logger.debug("Updated document.")
 
     def find_documents_with_matching_items(self, collection, search_list):
-        query = {
-            "majors": {
-                "$in": search_list
-            }
-        }
+        # search_list=None => sin filtro por major (scorea contra todas las activas)
+        query = {}
+        if search_list is not None:
+            query["majors"] = {"$in": search_list}
 
         if collection == "projects":
             collection_name = self.parsed_projects_collection_name

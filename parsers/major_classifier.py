@@ -19,10 +19,13 @@ class MajorClassifier:
         return data
 
     def run(self, text):
-        content = f"""###Majors###\n{self.majors_dict}\n\n###Instructions###\nCategorise the following resume or job offer to one or more majors.
-        You will give a resume a label or labels if the person studied that major or a very related one. A person might study more than one major.\n\n
-        You will give a job offer a label or labels if the job accepts people with that major or majors. Ex: If the job requires. A software engineer or related field,
-        you will label it with computer science, software architecture, etc.\n\n
+        content = f"""###Majors###\n{self.majors_dict}\n\n###Instructions###\nClassify the following resume or job offer into its CORE major(s). Be strict and conservative.
+
+        For a RESUME: return ONLY the major(s) the person actually studied (normally exactly ONE; return a second one only if the person clearly holds two degrees). Do NOT add tangential or "related" majors.
+
+        For a JOB OFFER: return ONLY the major(s) directly required to do the job. Do NOT add loosely-related majors. A software/developer role is computer/systems engineering — do NOT also tag it with industrial, electronic, business administration, etc. A sales/commercial role is business/marketing — do NOT tag it with systems engineering.
+
+        Prefer fewer, precise labels over many. If unsure, pick the single best-fitting major.\n\n
         {text}\n"""
 
         function = {

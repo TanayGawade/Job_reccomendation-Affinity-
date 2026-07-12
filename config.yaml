@@ -351,6 +351,24 @@ clients:
         description: Estudio de comercio y relaciones entre mercados globales.
       - major: trabajos operativos
         description: Cualquier trabajo que no requiere un título profesional como agentes de call center, operadores de máquina, cajeros.
+      - major: contaduría pública
+        description: Contabilidad, auditoría, impuestos, costos, revisoría fiscal, NIIF y finanzas. Contadores, auxiliares y analistas contables; especializaciones en auditoría, tributaria o costos. No confundir con administración de empresas.
+      - major: publicidad y mercadeo
+        description: Marketing, publicidad, mercadeo digital, branding y campañas. Analistas de marketing, mercadólogos, community managers de pauta. No confundir con administración de empresas.
+      - major: comunicación social y periodismo
+        description: Comunicación organizacional, periodismo, relaciones públicas y producción de contenidos. Comunicadores y periodistas.
+      - major: producción audiovisual y de medios
+        description: Dirección y producción de medios audiovisuales, cine, video, edición y multimedia. Productores, editores y realizadores audiovisuales.
+      - major: administración pública
+        description: Gestión de entidades estatales, políticas públicas y administración pública territorial. No confundir con administración de empresas.
+      - major: ciencia de datos y analítica
+        description: Analítica de datos, ciencia de datos, machine learning, modelado y simulación. Analistas y científicos de datos; maestrías en analítica.
+      - major: trabajo social
+        description: Intervención social, acompañamiento comunitario, bienestar y desarrollo social. Trabajadores sociales.
+      - major: medicina veterinaria
+        description: Salud y cuidado de animales. Médicos veterinarios, clínica de pequeños y grandes animales. No confundir con medicina humana.
+      - major: educación
+        description: Docencia, pedagogía y licenciaturas en educación. Profesores, docentes y licenciados en educación.
 
     mongo_collections:
       projects: projects
