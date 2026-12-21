@@ -3,7 +3,7 @@ import json
 import openai
 import yaml
 import logging
-from .major_classifier import MajorClassifier
+from .major_classifier import MajorClassifier, OPENAI_MODEL, OPENAI_EXTRA_BODY
 from .logger import AppLogger
 
 from pydantic import BaseModel
@@ -44,7 +44,8 @@ class BaseParser:
 
         try:
             response = openai.beta.chat.completions.parse(
-                model="gpt-4o-mini",
+                model=OPENAI_MODEL,
+                extra_body=OPENAI_EXTRA_BODY,
                 messages=[
                     {"role": "system", "content": "Eres un asistente útil."},
                     {"role": "user", "content": formatted_prompt}

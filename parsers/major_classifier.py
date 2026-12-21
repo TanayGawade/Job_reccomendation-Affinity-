@@ -6,6 +6,11 @@ import yaml
 
 logger = logging.getLogger("Major Classifier")
 
+# gpt-4o-mini se retira el 14-01-2027; gpt-6-luna es su reemplazo oficial. Con
+# reasoning_effort "none" responde sin razonamiento y acepta temperature 0 y funciones.
+OPENAI_MODEL = os.getenv("OPENAI_PARSER_MODEL", "gpt-6-luna")
+OPENAI_EXTRA_BODY = {"reasoning_effort": "none"}
+
 class MajorClassifier:
 
     def __init__(self, majors):
@@ -50,7 +55,8 @@ class MajorClassifier:
         }
 
         r = openai.chat.completions.create(
-        model="gpt-4o-mini",
+        model=OPENAI_MODEL,
+        extra_body=OPENAI_EXTRA_BODY,
         temperature=0.0,
         messages=[{"role": "user", "content": content}],
         functions=[function],
